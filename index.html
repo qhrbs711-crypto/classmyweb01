@@ -1,0 +1,29 @@
+// 모바일 메뉴 열기/닫기
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+nav.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', false);
+  })
+);
+
+// 히어로 숫자 카운트업 (페이지 로드 시 1회)
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.count').forEach(el => {
+  const to = +el.dataset.to;
+  if (reduce) { el.textContent = to.toLocaleString(); return; }
+  const start = performance.now(), dur = 1400;
+  const tick = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(to * eased).toLocaleString();
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
