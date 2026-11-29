@@ -27,3 +27,123 @@ document.querySelectorAll('.count').forEach(el => {
   };
   requestAnimationFrame(tick);
 });
+/* ---------- 디자인 토큰 ---------- */
+:root {
+  --concrete: #E6E8EB;   /* 배경: 콘크리트 */
+  --steel:    #17212B;   /* 본문/어두운 영역: 철골 */
+  --steel-2:  #2B3946;
+  --yellow:   #FFC400;   /* 포인트: 안전 노랑 */
+  --line:     rgba(23, 33, 43, .14);
+  --radius:   6px;
+  --header-h: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  background: var(--concrete);
+  color: var(--steel);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 26px;
+  background: var(--yellow); color: var(--steel);
+  font-weight: 700; border-radius: var(--radius);
+  border: 2px solid var(--yellow);
+  transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-sm { padding: 9px 18px; font-size: .95rem; }
+.btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.btn-ghost:hover { border-color: #fff; }
+
+/* ---------- 헤더 ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 32px;
+  padding: 0 clamp(20px, 5vw, 64px);
+  background: var(--steel); color: #fff;
+}
+.logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; margin-right: auto; }
+.logo::before {
+  content: ""; display: inline-block; width: 12px; height: 12px;
+  background: var(--yellow); margin-right: 10px; transform: translateY(1px);
+}
+.nav { display: flex; gap: 28px; font-weight: 500; }
+.nav a { opacity: .8; transition: opacity .15s; }
+.nav a:hover { opacity: 1; }
+.menu-btn { display: none; }
+
+/* ---------- 히어로 ---------- */
+.hero {
+  position: relative;
+  background: var(--steel);
+  color: #fff;
+  overflow: hidden;
+}
+/* 비계(스캐폴딩) 격자 패턴 */
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--line-w, rgba(255,255,255,.07)) 2px, transparent 2px),
+    linear-gradient(90deg, var(--line-w, rgba(255,255,255,.07)) 2px, transparent 2px);
+  background-size: 96px 96px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 85%);
+          mask-image: linear-gradient(100deg, transparent 15%, #000 85%);
+}
+.hero-inner {
+  position: relative;
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(72px, 12vw, 150px) clamp(20px, 5vw, 64px) 56px;
+}
+.hero h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 1.15; letter-spacing: -.035em; font-weight: 800;
+}
+.hero-sub { max-width: 46ch; margin: 0 0 36px; font-size: 1.1rem; color: rgba(255,255,255,.75); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-facts {
+  position: relative;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px) 56px;
+  gap: 0;
+}
+.hero-facts div { padding: 20px 24px 0 0; border-top: 2px solid var(--yellow); margin-right: 24px; }
+.hero-facts dt { font-size: .9rem; color: rgba(255,255,255,.6); }
+.hero-facts dd { margin: 4px 0 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 760px) {
+  .site-header .btn-sm { display: none; }
+  .menu-btn {
+    display: flex; flex-direction: column; gap: 7px;
+    background: none; border: 0; padding: 10px; cursor: pointer;
+  }
+  .menu-btn span { width: 24px; height: 2px; background: #fff; }
+  .nav {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--steel-2);
+    max-height: 0; overflow: hidden; transition: max-height .25s;
+  }
+  .nav.open { max-height: 320px; }
+  .nav a { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,.08); }
+  .hero-facts { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
